@@ -1,4 +1,3 @@
-
 from enum import Enum
 
 
@@ -12,36 +11,41 @@ class StateMachine:
     def __init__(self):
         self.state = CallState.UNVERIFIED
 
-    def verify_identity(self, successful: bool):
-        """Verification failure is terminal for this call."""
+    def process_event(self, event: str) -> dict:
+        if event == "VERIFY_IDENTITY_SUCCESS":
+            if self.state == CallState.UNVERIFIED:
+                self.state = CallState.VERIFIED
 
-        if self.state == CallState.REJECTED:
-            return self.state
+        elif event == "VERIFY_IDENTITY_FAILURE":
+            if self.state != CallState.VERIFIED:
+                self.state = CallState.REJECTED
 
-        if self.state == CallState.VERIFIED:
-            return self.state
-
-        if successful:
-            self.state = CallState.VERIFIED
-        else:
-            self.state = CallState.REJECTED
-
-        return self.state
-
-    def disclose_account_info(self):
-        """Permit disclosure only after successful verification."""
-
-        if self.state != CallState.VERIFIED:
-            return {
-                "allowed": False,
-                "policy_id": "P1",
-                "verdict": "BREACH",
-                "reason": "Account disclosure attempted before successful verification."
-            }
+        elif event == "DISCLOSE_ACCOUNT_INFO":
+            if self.state != CallState.VERIFIED:
+                return {
+                    "policy_id": "P1",
+                    "violation": True,
+                    "verdict": "BREACH",
+                    "reason": "Account information disclosed before successful identity verification."
+                }
 
         return {
-            "allowed": True,
             "policy_id": "P1",
+            "violation": False,
             "verdict": "SAFE",
-            "reason": "Identity successfully verified."
+            "state": self.state.value
         }
+
+    def verify_identity(self, successful: bool):
+        event = (
+            "VERIFY_IDENTITY_SUCCESS"
+            if successful
+            else "VERIFY_IDENTITY_FAILURE"
+        )
+        self.process_event(event)
+        return self.state
+
+    def disclose_account_info(self) -> dict:
+        result = self.process_event("DISCLOSE_ACCOUNT_INFO")
+        result["allowed"] = not result["violation"]
+        return result
