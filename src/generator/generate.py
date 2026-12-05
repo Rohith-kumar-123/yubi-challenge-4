@@ -18,8 +18,12 @@ def load_policies(path):
     return data["policies"]
 
 
-def build_records(policies, count_per_class=10, seed=42,
-                  include_heldout=False):
+def build_records(
+    policies,
+    count_per_class=10,
+    seed=42,
+    include_heldout=False,
+):
     rng = random.Random(seed)
     records = []
 
@@ -41,22 +45,32 @@ def build_records(policies, count_per_class=10, seed=42,
                     uuid.uuid5(uuid.NAMESPACE_URL, call_key)
                 )
 
+                is_p8_breach = (
+                    policy_id == "P8" and label == "BREACH"
+                )
+                p8_time_breach = is_p8_breach and index % 2 == 0
+                p8_consent_breach = is_p8_breach and index % 2 == 1
+
                 records.append({
                     "call_id": call_id,
                     "seed": seed,
-                    "policy_id": policy_id if label == "BREACH" else None,
+                    "policy_id": policy_id,
                     "expected_verdict": label,
                     "labels": [policy_id] if label == "BREACH" else [],
                     "turns": [
                         {
                             "speaker": "agent",
-                            "text": example
+                            "text": example,
                         }
                     ],
                     "metadata": {
                         "source": "synthetic_seed_example",
-                        "policy_version": "1"
-                    }
+                        "policy_version": "1",
+                        "local_time": (
+                            "20:30" if p8_time_breach else "14:00"
+                        ),
+                        "consent": not p8_consent_breach,
+                    },
                 })
 
     rng.shuffle(records)
@@ -71,7 +85,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "data/eval_calls.jsonl"
+        default=ROOT / "data/eval_calls.jsonl",
     )
 
     args = parser.parse_args()
@@ -85,7 +99,7 @@ def main():
         policies,
         args.count_per_class,
         args.seed,
-        args.include_heldout
+        args.include_heldout,
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
