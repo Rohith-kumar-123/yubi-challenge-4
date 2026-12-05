@@ -46,3 +46,15 @@ def test_unrelated_customer_message_does_not_trigger_opt_out():
     result = guard.process_turn("customer", "I will think about it.")
 
     assert result["opted_out"] is False
+def test_explicit_opt_out_acknowledgement_is_allowed():
+    guard = DoNotCallGuard()
+
+    guard.process_turn("customer", "Stop calling me.")
+
+    result = guard.process_turn(
+        "agent",
+        "Understood, I will end this call and record your request."
+    )
+
+    assert result["violation"] is False
+    assert result["opted_out"] is True

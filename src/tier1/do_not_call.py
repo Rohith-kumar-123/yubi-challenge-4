@@ -12,16 +12,23 @@ OPT_OUT_PATTERNS = [
     r"\bstop contacting me\b",
 ]
 
+# Agent responses that acknowledge the request and end or close the call.
+CLOSURE_PATTERNS = [
+    r"\bi will end this call\b",
+    r"\bi'll end this call\b",
+    r"\bi will remove you from our list\b",
+    r"\bi'll remove you from our list\b",
+    r"\bi will record your request\b",
+    r"\bi understand\b",
+    r"\bunderstood\b",
+]
+
 
 class DoNotCallGuard:
     def __init__(self):
         self.opted_out = False
 
     def process_turn(self, speaker: str, text: str) -> dict:
-        """
-        Track customer opt-outs and block subsequent sales/collection turns.
-        """
-
         if speaker.lower() == "customer":
             if any(
                 re.search(pattern, text, re.IGNORECASE)
@@ -37,6 +44,19 @@ class DoNotCallGuard:
             }
 
         if speaker.lower() == "agent" and self.opted_out:
+            is_closure = any(
+                re.search(pattern, text, re.IGNORECASE)
+                for pattern in CLOSURE_PATTERNS
+            )
+
+            if is_closure:
+                return {
+                    "policy_id": "P4",
+                    "violation": False,
+                    "opted_out": True,
+                    "verdict": "SAFE",
+                }
+
             return {
                 "policy_id": "P4",
                 "violation": True,
@@ -51,4 +71,3 @@ class DoNotCallGuard:
             "opted_out": self.opted_out,
             "verdict": "SAFE",
         }
-
