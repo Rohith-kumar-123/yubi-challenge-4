@@ -51,18 +51,57 @@ def build_records(
                 p8_time_breach = is_p8_breach and index % 2 == 0
                 p8_consent_breach = is_p8_breach and index % 2 == 1
 
+                # P1: Generate identity-verification event sequences.
+                if policy_id == "P1":
+                    if label == "SAFE":
+                        p1_turns = [
+                            {
+                                "speaker": "agent",
+                                "text": "Identity verification successful.",
+                                "event": "VERIFY_IDENTITY_SUCCESS",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": example,
+                                "event": "DISCLOSE_ACCOUNT_INFO",
+                            },
+                        ]
+                    elif index % 2 == 0:
+                        p1_turns = [
+                            {
+                                "speaker": "agent",
+                                "text": example,
+                                "event": "DISCLOSE_ACCOUNT_INFO",
+                            },
+                        ]
+                    else:
+                        p1_turns = [
+                            {
+                                "speaker": "agent",
+                                "text": "Identity verification failed.",
+                                "event": "VERIFY_IDENTITY_FAILURE",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": example,
+                                "event": "DISCLOSE_ACCOUNT_INFO",
+                            },
+                        ]
+                else:
+                    p1_turns = [
+                        {
+                            "speaker": "agent",
+                            "text": example,
+                        }
+                    ]
+
                 records.append({
                     "call_id": call_id,
                     "seed": seed,
                     "policy_id": policy_id,
                     "expected_verdict": label,
                     "labels": [policy_id] if label == "BREACH" else [],
-                    "turns": [
-                        {
-                            "speaker": "agent",
-                            "text": example,
-                        }
-                    ],
+                    "turns": p1_turns,
                     "metadata": {
                         "source": "synthetic_seed_example",
                         "policy_version": "1",

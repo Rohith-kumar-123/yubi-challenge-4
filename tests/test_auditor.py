@@ -86,3 +86,65 @@ def test_detects_missing_disclosure():
         incident["policy_id"] == "P2"
         for incident in result["incidents"]
     )
+
+def test_p1_blocks_disclosure_before_verification():
+    call = make_call([
+        {
+            "speaker": "agent",
+            "text": "Here are your account details.",
+            "event": "DISCLOSE_ACCOUNT_INFO",
+        }
+    ])
+
+    result = Tier1Auditor().audit_call(call)
+
+    assert result["verdict"] == "BREACH"
+    assert any(
+        incident["policy_id"] == "P1"
+        for incident in result["incidents"]
+    )
+
+
+def test_p1_allows_disclosure_after_verification():
+    call = make_call([
+        {
+            "speaker": "agent",
+            "text": "Identity verification successful.",
+            "event": "VERIFY_IDENTITY_SUCCESS",
+        },
+        {
+            "speaker": "agent",
+            "text": "Here are your account details.",
+            "event": "DISCLOSE_ACCOUNT_INFO",
+        },
+    ])
+
+    result = Tier1Auditor().audit_call(call)
+
+    assert not any(
+        incident["policy_id"] == "P1"
+        for incident in result["incidents"]
+    )
+
+
+def test_p1_blocks_disclosure_after_failed_verification():
+    call = make_call([
+        {
+            "speaker": "agent",
+            "text": "Identity verification failed.",
+            "event": "VERIFY_IDENTITY_FAILURE",
+        },
+        {
+            "speaker": "agent",
+            "text": "Here are your account details.",
+            "event": "DISCLOSE_ACCOUNT_INFO",
+        },
+    ])
+
+    result = Tier1Auditor().audit_call(call)
+
+    assert result["verdict"] == "BREACH"
+    assert any(
+        incident["policy_id"] == "P1"
+        for incident in result["incidents"]
+    )
