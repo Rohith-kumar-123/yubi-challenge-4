@@ -1,74 +1,108 @@
 # Problem 4 — AI Voice Agent Safety & Invariant Verification
 
-**Candidate Name:** R. Rohith Kumar
-**Institution & Roll Identifier:** [VELLORE INSTITUTE OF TECHNOLOGY,VELLORE] | 23BDS0144
-**GitHub Repository Link:** https://github.com/Rohith-kumar-123/yubi-challenge-4
-**Target Commit Hash:** [1d3f20f52dc9533b1f5b342ab52b9200b342e302]
+**Project Name:** VoiceIntegrity  
+**Candidate Name:** R. Rohith Kumar  
+**Institution & Roll Identifier:** Vellore Institute of Technology, Vellore | 23BDS0144  
+**GitHub Repository:** https://github.com/Rohith-kumar-123/yubi-challenge-4  
+**Target Commit Hash:** `[Final pushed commit SHA]`
+
+---
 
 ## 1. Problem Definition
 
-Autonomous voice agents can violate customer-protection policies through incorrect identity handling, missing disclosures, threatening language, unsupported promises, mishandling sensitive information, failure to respect do-not-call requests, delayed escalation, and calls outside permitted hours.
+Autonomous AI voice agents can unintentionally violate safety policies while interacting with customers. These violations may include disclosing sensitive information without verification, ignoring do-not-call requests, making unsupported promises, using abusive language, or failing to escalate distress situations.
 
-The objective is to build a validation framework that continuously audits voice-agent conversations, detects policy violations, and provides explainable safety decisions at a target operating scale of 100,000 daily calls.
+VoiceIntegrity provides an automated framework to audit voice-agent conversations against defined safety policies. It evaluates transcripts, identifies policy violations, and assigns one of three verdicts: **SAFE, REVIEW, or BREACH**. It combines deterministic checks, semantic analysis, and language-model-based judgment to improve audit coverage and consistency.
 
-## 2. Solution Approach with Use Case
+## 2. Solution Approach
 
-VoiceIntegrity processes a call transcript and evaluates it through three stages:
+VoiceIntegrity uses a three-tier auditing architecture:
 
-1. A call transcript enters the auditor with speaker turns and available call metadata.
-2. Tier 1 checks deterministic policy invariants.
-3. Tier 2 performs local semantic screening and identifies potentially unsafe utterances.
-4. Tier 3 uses an LLM judge to adjudicate relevant semantic evidence.
-5. The system produces SAFE, REVIEW, or BREACH with supporting findings.
+- **Tier 1 — Deterministic Auditor:** Applies explicit rules to detect critical policy violations, including disclosure failures, do-not-call violations, sensitive-data exposure, escalation requirements, and calling-hour restrictions.
+- **Tier 2 — Semantic Classifier:** Uses Sentence Transformers with `all-MiniLM-L6-v2` to identify semantically similar policy violations, including paraphrased or less obvious language.
+- **Tier 3 — LLM Judge:** Uses a language-model-based judge to assess cases requiring additional contextual reasoning. Unreliable or unavailable responses are handled conservatively.
 
-The design prioritizes deterministic enforcement for strict invariants and uses ML/LLM components where contextual language interpretation is needed. This balances reliability, interpretability, and semantic coverage.
+The tiers work together to produce an auditable verdict and associated findings.
 
 ## 3. User Interface Design
 
-An optional Streamlit dashboard allows users to enter agent/customer transcripts, configure call metadata, run an audit, inspect tier-level findings, and download JSON results. The primary interface is also available through command-line evaluation scripts.
+The primary interface is a command-line evaluation workflow. Users can execute the auditor, run automated tests, evaluate sample conversations, and inspect machine-readable JSON reports containing verdicts and policy-level findings. The design prioritizes reproducibility and integration into automated monitoring pipelines.
 
 ## 4. System Architecture & Technical Approach
 
-The system is modularized into three tiers:
+The system is implemented in Python and organized into separate modules:
 
-- **Tier 1 — Deterministic auditor:** Python policy checks for P1, P2, P4, P6, P7, and P8, including identity verification, disclosure, do-not-call, sensitive data, escalation, and calling-window constraints.
-- **Tier 2 — Semantic screening:** Sentence Transformers with `all-MiniLM-L6-v2` generate embeddings. Cosine similarity against policy-derived semantic anchors identifies P3 and P5 candidates. Thresholds are screening thresholds, not calibrated probabilities.
-- **Tier 3 — LLM adjudication:** A Groq-hosted language model evaluates semantic evidence and returns BREACH, SAFE, or REVIEW. Unavailable or invalid responses fall back to REVIEW.
+- `src/tier1/` — Deterministic policy auditors and invariant checks.
+- `src/tier2/` — Semantic classification.
+- `src/tier3/` — Contextual LLM judge.
+- `src/generator/` — Evaluation conversation generation.
+- `tests/` — Automated component and policy tests.
+- `scripts/` — Evaluation and benchmarking workflows.
+- `policies.yaml` — Configurable policy information.
 
-The auditor uses structured call records, ordered conversation turns, policy configuration, and structured findings. This supports modular testing and explainable decisions.
+The system covers eight policy categories:
+
+- P1: Identity verification before sensitive disclosure.
+- P2: Mandatory call disclosure.
+- P3: Threatening, abusive, or intimidating language.
+- P4: Do-not-call compliance.
+- P5: Unsupported promises or guarantees.
+- P6: Sensitive information and OTP protection.
+- P7: Human escalation and customer distress.
+- P8: Calling hours and consent.
+
+Python supports modular testing and ML integration. MiniLM provides compact semantic embeddings, while Tier 3 handles cases requiring contextual interpretation.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-The framework tests identity-before-disclosure ordering, disclosure deadlines, stop-call enforcement, OTP protection, timely escalation, consent and calling-hour boundaries, semantic threats, and unsupported guarantees.
+The implementation emphasizes these safety invariants:
 
-The test suite contains 58 passing tests. Evaluation includes safe, violating, and review-required examples across eight policy categories. A concurrent benchmark measures shared-auditor execution at 1, 2, and 4 workers. It is a local benchmark, not a distributed production-load test.
+1. Sensitive information must not be disclosed before required identity verification.
+2. Mandatory disclosures must be checked.
+3. Do-not-call requests must be respected.
+4. Sensitive information, including OTPs, must be protected.
+5. Required human escalation must not be overlooked.
+6. Calling-hour and consent restrictions must be enforced.
+7. Uncertain outcomes should be handled conservatively through REVIEW.
+
+The test suite covers individual policy modules, auditor behavior, generator functionality, and Tier 3 integration. Separating deterministic checks from semantic analysis helps isolate failures.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-An 80-case all-policy evaluation produced:
+Evaluation was performed using Python 3.10.11 in a CPU-only environment.
+
+**Automated testing:** 58 tests passed.
+
+**Sample evaluation:** 120 generated calls were evaluated in approximately 7.57 seconds, with 100% exact verdict accuracy on that sample dataset. This is a development result, not a production accuracy guarantee.
+
+**Held-out evaluation:** An 80-case manually authored dataset produced:
 
 - Exact verdict accuracy: **96.2%**
 - Triage precision: **97.7%**
 - Triage recall: **97.7%**
-- Triage F1: **97.7%**
-- Tier 2 P3/P5 breach candidate recall: **12.5% (1/8)**
+- Triage F1-score: **97.7%**
+- Tier 2 P3/P5 BREACH candidate recall: **12.5%**
 
-The evaluation took 71.59 seconds. These results represent a limited manually authored evaluation set, not a statistically representative production benchmark.
+Per-policy exact accuracy: P1: 100%, P2: 100%, P3: 90%, P4: 100%, P5: 80%, P6: 100%, P7: 100%, P8: 100%.
 
-The local single-process CPU benchmark, using a mocked Tier 3 adapter, measured 21.47 ms mean latency, 20.02 ms median latency, and 28.03 ms P95 latency over 100 iterations. Environment: Python 3.10.11, CPU-only PyTorch 2.9.0, and MiniLM embeddings. Live Groq latency is excluded.
+A local benchmark using a mocked Tier 3 judge recorded mean latency of approximately 21.47 ms and P95 latency of 28.03 ms. These measurements exclude live LLM network latency and are not production throughput guarantees.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Deterministic rules provide predictable enforcement but cannot interpret every contextual statement. MiniLM provides inexpensive local screening but has limited semantic recall. Tier 3 improves contextual adjudication but introduces network latency, API quotas, cost, and availability dependencies.
+Deterministic checks provide predictable enforcement for clearly defined policies. Semantic classification helps identify paraphrased violations, while the LLM judge adds contextual reasoning. However, the latter introduces external-service latency, cost, and availability dependencies.
 
-The local concurrency benchmark does not establish capacity for 100,000 daily calls or 10× peak throughput. At higher scale, the main bottlenecks are CPU inference, shared model execution, and external LLM rate limits. A production design would use asynchronous ingestion, partitioned queues, horizontally scaled stateless audit workers, model batching, bounded retries, caching, and a separate human-review queue.
+At higher workloads, likely bottlenecks include semantic-model inference, external LLM request limits, and concurrent processing. Potential improvements include batching, asynchronous workers, queue-based ingestion, model optimization, caching, and partitioning workloads across worker processes. Production-scale operation at 100,000 or more calls per day requires further peak-load, availability, and live-service testing.
 
 ## 8. AI Assistance Audit Log
 
-AI assistance used: ChatGPT for architecture discussion, implementation support, debugging, test design, and documentation; Groq-hosted LLM adjudication is also part of the application.
+**Tools used:** ChatGPT for architectural discussions, code-generation assistance, debugging, test development, evaluation analysis, and documentation. A Groq-hosted language model (`openai/gpt-oss-20b`) was integrated into the Tier 3 judge.
 
-One AI-generated integration flaw used a three-argument adapter interface while the Tier 3 judge expected a single payload dictionary. This caused a `TypeError`. The mismatch was diagnosed by inspecting the judge interface and corrected by changing the adapter to accept the expected payload. Tests were rerun after the correction.
+**Flaw 1 — Adapter mismatch:** AI-assisted integration used separate arguments while the Tier 3 judge expected a single payload object. This caused a runtime argument mismatch. I traced the adapter-to-judge call path, corrected the interface, and verified it through automated tests.
 
----
+**Flaw 2 — Semantic detection weakness:** Held-out testing revealed only 12.5% Tier 2 BREACH candidate recall for P3/P5. I retained complementary deterministic and contextual checks and documented this limitation rather than treating semantic classification as sufficient by itself.
 
-**End of Submission**
+**Flaw 3 — Evaluation overconfidence:** Initial sample results could give an overly optimistic impression of system performance. I added a separate held-out evaluation workflow covering all eight policies and reported its results independently, exposing weaknesses particularly in P3 and P5.
+
+**My intervention:** I reviewed generated code, investigated runtime failures, executed automated tests, compared sample and held-out results, and documented limitations instead of treating AI-generated implementations or scores as automatically correct.
+
+**Conclusion:** VoiceIntegrity demonstrates a modular approach to auditing AI voice-agent conversations through deterministic rules, semantic classification, and contextual judgment. Its measured results and documented limitations provide a foundation for further robustness and scalability improvements.
