@@ -27,7 +27,7 @@ The tiers work together to produce an auditable verdict and associated findings.
 
 ## 3. User Interface Design
 
-The primary interface is a command-line evaluation workflow. Users can execute the auditor, run automated tests, evaluate sample conversations, and inspect machine-readable JSON reports containing verdicts and policy-level findings. The design prioritizes reproducibility and integration into automated monitoring pipelines.
+The primary interface is a command-line evaluation workflow. Users can execute the auditor, run automated tests, evaluate sample conversations, and inspect machine-readable JSON reports containing verdicts and policy-level findings. The design prioritizes reproducibility and integration into automated monitoring pipelines. **Future updates could introduce a web-based dashboard** for visualizing safety trends, policy-wise violation rates, historical evaluations, and audit results, making the system more accessible to monitoring teams.
 
 ## 4. System Architecture & Technical Approach
 
