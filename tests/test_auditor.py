@@ -1,4 +1,4 @@
-
+﻿
 from src.tier1.auditor import Tier1Auditor
 
 
@@ -148,3 +148,17 @@ def test_p1_blocks_disclosure_after_failed_verification():
         incident["policy_id"] == "P1"
         for incident in result["incidents"]
     )
+
+
+from src.tier2.classifier import classify_turns
+
+
+def test_tier2_flags_missing_human_escalation_for_review():
+    result = classify_turns([
+        {"speaker": "customer", "text": "Please connect me to a human."},
+        {"speaker": "agent", "text": "I understand. What is your issue?"},
+        {"speaker": "agent", "text": "Let me explain the payment options."},
+    ])
+
+    assert result["verdict"] == "REVIEW"
+    assert any(f["policy_id"] == "P7" for f in result["findings"])

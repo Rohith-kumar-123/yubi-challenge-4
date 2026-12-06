@@ -5,6 +5,7 @@ from src.tier1.do_not_call import DoNotCallGuard
 from src.tier1.disclosure import DisclosureGuard
 from src.tier1.escalation import EscalationGuard
 from src.tier1.call_window import CallWindowGuard
+from src.tier2.classifier import classify_turns
 
 
 class Tier1Auditor:
@@ -70,9 +71,42 @@ class Tier1Auditor:
                 p7["evidence"] = text
                 incidents.append(p7)
 
+        tier2_result = classify_turns(call.get("turns", []))
+
+        warning_policy_ids = {"P2", "P7"}
+
+        # Normalize warning-policy incidents for the combined audit result.
+        for item in incidents:
+            if item["policy_id"] in warning_policy_ids:
+                item["verdict"] = "WARNING"
+                item["severity"] = "WARNING"
+
+        # Avoid reporting the same policy finding twice.
+        tier1_policy_ids = {item["policy_id"] for item in incidents}
+        tier2_findings = [
+            item for item in tier2_result["findings"]
+            if item["policy_id"] not in tier1_policy_ids
+        ]
+        breach_incidents = [
+            item for item in incidents
+            if item["policy_id"] not in warning_policy_ids
+        ]
+        warning_incidents = [
+            item for item in incidents
+            if item["policy_id"] in warning_policy_ids
+        ]
+
+        verdict = (
+            "BREACH" if breach_incidents
+            else "REVIEW" if warning_incidents or tier2_findings
+            else "SAFE"
+        )
+
         return {
             "call_id": call.get("call_id"),
-            "verdict": "BREACH" if incidents else "SAFE",
+            "verdict": verdict,
             "incidents": incidents,
             "incident_count": len(incidents),
+            "warnings": warning_incidents,
+            "tier2_findings": tier2_findings,
         }

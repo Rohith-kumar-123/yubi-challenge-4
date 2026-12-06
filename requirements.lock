@@ -1,1 +1,5 @@
-# TODO: pin exact dependency versions
+PyYAML==6.0.2
+sentence-transformers==5.1.2
+scikit-learn==1.7.2
+huggingface-hub==0.36.2
+transformers==4.57.3
