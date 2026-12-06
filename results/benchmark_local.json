@@ -1,0 +1,18 @@
+
+{
+  "benchmark": "local_pipeline",
+  "iterations": 100,
+  "verdict": "SAFE",
+  "mean_latency_ms": 21.47,
+  "median_latency_ms": 20.02,
+  "p95_latency_ms": 28.03,
+  "max_latency_ms": 41.64,
+  "sequential_throughput_calls_per_second": 46.58,
+  "execution": "single-process sequential CPU",
+  "tier3": "mock adapter; no external API calls",
+  "limitations": [
+    "No concurrent load testing",
+    "No Groq network latency",
+    "Not a validated 100k-calls-per-day capacity test"
+  ]
+}

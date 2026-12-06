@@ -1,0 +1,39 @@
+{
+  "benchmark": "concurrent_local_pipeline",
+  "tier3": "mock adapter",
+  "execution": "single machine, shared CPU model, thread-based",
+  "results": [
+    {
+      "workers": 1,
+      "calls": 100,
+      "mean_latency_ms": 21.43,
+      "median_latency_ms": 20.98,
+      "p95_latency_ms": 23.93,
+      "wall_time_seconds": 2.15,
+      "throughput_calls_per_second": 46.44
+    },
+    {
+      "workers": 2,
+      "calls": 200,
+      "mean_latency_ms": 44.21,
+      "median_latency_ms": 44.23,
+      "p95_latency_ms": 54.26,
+      "wall_time_seconds": 4.44,
+      "throughput_calls_per_second": 45.02
+    },
+    {
+      "workers": 4,
+      "calls": 400,
+      "mean_latency_ms": 85.37,
+      "median_latency_ms": 85.81,
+      "p95_latency_ms": 92.35,
+      "wall_time_seconds": 8.56,
+      "throughput_calls_per_second": 46.71
+    }
+  ],
+  "limitations": [
+    "No distributed load testing",
+    "No external API latency",
+    "No sustained production workload"
+  ]
+}
