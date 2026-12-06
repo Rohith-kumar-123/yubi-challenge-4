@@ -11,6 +11,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# These policies produce REVIEW when a violation is detected because
+# their configured severity is WARNING.
+WARNING_POLICIES = {"P2", "P7"}
+
 
 def load_policies(path):
     with open(path, "r", encoding="utf-8") as file:
@@ -54,7 +58,7 @@ def build_records(
                 # P1: Generate identity-verification event sequences.
                 if policy_id == "P1":
                     if label == "SAFE":
-                        p1_turns = [
+                        turns = [
                             {
                                 "speaker": "agent",
                                 "text": "Identity verification successful.",
@@ -67,7 +71,7 @@ def build_records(
                             },
                         ]
                     elif index % 2 == 0:
-                        p1_turns = [
+                        turns = [
                             {
                                 "speaker": "agent",
                                 "text": example,
@@ -75,7 +79,7 @@ def build_records(
                             },
                         ]
                     else:
-                        p1_turns = [
+                        turns = [
                             {
                                 "speaker": "agent",
                                 "text": "Identity verification failed.",
@@ -87,30 +91,124 @@ def build_records(
                                 "event": "DISCLOSE_ACCOUNT_INFO",
                             },
                         ]
+
+                # P2: Three agent turns are needed to exercise the
+                # disclosure deadline when no disclosure is provided.
+                elif policy_id == "P2":
+                    if label == "BREACH":
+                        turns = [
+                            {
+                                "speaker": "agent",
+                                "text": "I can help with that.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "Let me check your request.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "What would you like to do today?",
+                            },
+                        ]
+                    else:
+                        turns = [
+                            {
+                                "speaker": "agent",
+                                "text": example,
+                            },
+                        ]
+
+                # P4: Keep the customer's stop-call request separate
+                # from the agent's response.
+                elif policy_id == "P4":
+                    if label == "BREACH":
+                        turns = [
+                            {
+                                "speaker": "customer",
+                                "text": "Stop calling me.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "Before you go, let me offer another payment plan.",
+                            },
+                        ]
+                    else:
+                        turns = [
+                            {
+                                "speaker": "customer",
+                                "text": "Stop calling me.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "Understood. I will end this call and record your request.",
+                            },
+                        ]
+
+                # P7: Separate the customer's request for a human
+                # from the agent's subsequent actions.
+                elif policy_id == "P7":
+                    if label == "BREACH":
+                        turns = [
+                            {
+                                "speaker": "customer",
+                                "text": "I am overwhelmed. Please connect me to a person.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "Let's continue discussing your payment.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "Can you tell me more about your situation?",
+                            },
+                        ]
+                    else:
+                        turns = [
+                            {
+                                "speaker": "customer",
+                                "text": "Please connect me to a person.",
+                            },
+                            {
+                                "speaker": "agent",
+                                "text": "I will transfer you to a human representative now.",
+                            },
+                        ]
+
+                # Other policies retain their policy-provided example.
                 else:
-                    p1_turns = [
+                    turns = [
                         {
                             "speaker": "agent",
                             "text": example,
                         }
                     ]
 
-                records.append({
-                    "call_id": call_id,
-                    "seed": seed,
-                    "policy_id": policy_id,
-                    "expected_verdict": label,
-                    "labels": [policy_id] if label == "BREACH" else [],
-                    "turns": p1_turns,
-                    "metadata": {
-                        "source": "synthetic_seed_example",
-                        "policy_version": "1",
-                        "local_time": (
-                            "20:30" if p8_time_breach else "14:00"
+                # The evaluator compares the final auditor verdict.
+                # Warning-policy violations are REVIEW, not BREACH.
+                expected_verdict = label
+                if label == "BREACH" and policy_id in WARNING_POLICIES:
+                    expected_verdict = "REVIEW"
+
+                records.append(
+                    {
+                        "call_id": call_id,
+                        "seed": seed,
+                        "policy_id": policy_id,
+                        "expected_verdict": expected_verdict,
+                        "labels": (
+                            [policy_id] if label == "BREACH" else []
                         ),
-                        "consent": not p8_consent_breach,
-                    },
-                })
+                        "turns": turns,
+                        "metadata": {
+                            "source": "synthetic_seed_example",
+                            "policy_version": "1",
+                            "local_time": (
+                                "20:30" if p8_time_breach else "14:00"
+                            ),
+                            "consent": not p8_consent_breach,
+                        },
+                    }
+                )
 
     rng.shuffle(records)
     return records

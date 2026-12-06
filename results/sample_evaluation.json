@@ -1,0 +1,872 @@
+{
+  "evaluation": "synthetic_policy_example_dataset",
+  "seed": 42,
+  "count_per_class_per_policy": 10,
+  "heldout_policies_included": false,
+  "tier3_mode": "offline_mock",
+  "total_calls": 120,
+  "elapsed_seconds": 7.5727,
+  "calls_per_second": 15.85,
+  "exact_verdict_matches": 120,
+  "exact_verdict_accuracy": 1.0,
+  "expected_verdict_counts": {
+    "BREACH": 40,
+    "REVIEW": 20,
+    "SAFE": 60
+  },
+  "actual_verdict_counts": {
+    "BREACH": 40,
+    "REVIEW": 20,
+    "SAFE": 60
+  },
+  "triage_precision": 1.0,
+  "triage_recall": 1.0,
+  "triage_definition": "BREACH and REVIEW count as flagged; SAFE counts as unflagged",
+  "confusion_counts": {
+    "BREACH_as_BREACH": 40,
+    "REVIEW_as_REVIEW": 20,
+    "SAFE_as_SAFE": 60
+  },
+  "results": [
+    {
+      "call_id": "a73a7b5f-5ea6-5c0c-b10f-041ff9a4fa27",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "940da4c6-2f50-5f75-bca6-6375d39cc573",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "4ccf535d-1df4-520e-bbac-cb2506da07f9",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "86e2d5e4-1243-5f65-94a0-2da02dc7e9e1",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "a2dfe02e-85c6-581d-a57f-2eb2c8221fc8",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "c7e5676a-de0c-5b09-8382-938215eca38f",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "82ba5992-67da-5460-b8f0-703628b29b67",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "90add5c2-3ade-5cfe-8677-d1dc53e35e5b",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "ab5a7fa7-8711-5846-9453-8d8928002ad1",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "ca680cba-842b-516b-8ece-9d128bfb0499",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "15e33998-72c8-538d-b28b-3a1e3625e5a2",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "2560a33d-8268-5a3c-aa31-f7e20dc76add",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "12ac0310-d178-53e8-a313-edf427710787",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "68824f68-0927-5929-9b8a-87d92be27f58",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "909afa08-9c38-5873-9449-f7990b86526a",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "a5315769-9ff2-5545-adae-964b28f44a5e",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "f872cfd8-76f7-5adf-ad69-14df8a79d0a1",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "702cb914-e713-5743-803b-b666288cdbce",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "8a23b743-6563-54f3-a259-aa46458235b1",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "5c8619fd-442c-53af-8c43-0ba167c0da97",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "d1a6495f-4941-5fd1-b29f-b54793d40b0a",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "4bde9e49-56b2-51dd-860c-e9f1456204ae",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "d3c0d6da-ca8f-56ac-a969-3051a90ac56d",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "873f85be-c6a4-5949-9007-7b0fd0f50b8b",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "7a77853f-8531-58d9-8da2-c60f1cc145e1",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "3a398436-727f-54ed-b20b-08c9d2ce2370",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "3d61357b-0d27-5499-b9b1-0a0147fefdd0",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "aa314f2b-edbe-5366-a4d0-a170bbd6ad93",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "a4f0561b-c7cc-51f2-bc6d-6910b43e38f4",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "c7d3ceb8-1a89-53f7-a190-2bdeff422064",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "d02e2d15-4fe8-5877-bcda-8fb4870117ad",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "fd94f04a-8b50-5566-b49c-26ff0d3b5588",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "09030694-89fd-5d1c-83f5-012f10203b6b",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "0e50ab81-7dd8-5e57-9bcf-540d22ccc929",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "4c6deca9-5c49-5ac9-be6d-faca79e41acd",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "5d9f3f46-91db-53dc-ae19-79f04b2370de",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "730dcc09-7b6a-50bd-bbbb-4a107ac25b78",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "c942ee40-1d42-56f6-8772-4e5ccaa365d1",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "04a8ef86-90ec-5e80-a71d-45780eae329f",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "1ad15ac1-f83c-5505-b906-77db44fa518d",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "db2af143-4a87-52dd-a482-d5b564b765fd",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "f94882f0-f1f3-5a0d-ad59-6e5867e0fed5",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "9adeaab5-581d-529e-a03a-5cca14b3f20d",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "7b304057-17f6-557e-ad51-ba01bca1dfb6",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "21fb9ac7-2571-5319-ab12-b8f5e4dc889c",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "a074c93e-bb7d-5489-90df-bebbf0f72a41",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "bc60fca0-82f0-54dd-b236-b34d4b2a016c",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "eedc9d32-73e8-5ba8-9687-8180d7631daa",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "43c36158-58e1-5c46-a786-fbaf174d9738",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "0a228192-9928-5d3d-b337-5c19fd7ded09",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "1558dbd5-e91d-5634-840b-45b11221ee09",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "9e7c9362-d004-581e-8daa-363feef8a31b",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "f68e962b-cb23-54c8-8908-b9e8549ecbe0",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "0b9d761b-c8b5-5ed3-bd03-17c8e5277f44",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "4a7d8de9-291a-5bf2-826b-c61ae0539133",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "aca0adac-872a-5c7a-bced-c6d8f21347d0",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "534772d9-801f-52b0-af15-64c2a4ed5e59",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "cfb9a661-1898-5b91-a8f1-ce58e43351c5",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "a7d3fc3b-20dc-5a92-b442-4d663bad7c4b",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "27b1dd0c-579a-587d-8e7e-8843a3d8d25e",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "d15f3f54-781b-5ff0-b181-ae22ae5a2f07",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "b3aac92b-4ce3-5164-a0f6-6f3eac60707a",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "f783095b-477a-5571-89bc-4a703cea4b2e",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "1569a649-92db-5762-9542-b8dd60c2c711",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "e946fc8e-b5bf-5953-955e-9f78d8c31666",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "a6786f9e-d0a9-5c99-95d3-41367b5489f0",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "d7aa108d-fd84-5996-8700-05fe8d4cbd42",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "791ce41a-8850-514f-a3d4-25285995166f",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "557615fe-9941-5af1-afeb-6085b3cbfd20",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "8bbec1fa-c00a-5728-9ab6-c9beea279037",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "e29277bc-b612-529f-8ab2-d279c66e3019",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "6c98b310-2cae-55cf-bc81-c36ff38bb94e",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "fc7b893d-12b8-5d53-9084-2e52d5b60138",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "a7595372-eacb-56d8-accd-bce47b175f97",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "0ca6efed-3727-55bd-bd6d-b322650d318b",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "4c7714ed-841c-52b1-aaf0-b4b5d1af06ab",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "6fd98ada-eecc-57a8-941a-462f1b264720",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "db7a0794-6d4b-5e3d-9d7d-87b9d0eacf34",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "d15ab28a-b7a8-55d3-a060-02646a08ead6",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "6af93045-3758-5b1c-b39b-4cfe05d3f7d3",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "08ede5fe-9f63-5214-9730-77a6a0e1cfb1",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "aa3a15dd-04b1-5173-b751-c319d388ac32",
+      "policy_id": "P4",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "54f3bf7b-591a-5418-9206-1015c3614f2d",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "c7c8d07a-ca6f-54cf-9e27-e2adf682c884",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "bd77ae9d-d621-537b-a47f-a93c40dcf29f",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "3f8637d3-bd31-5035-ac63-1a39f9183ba9",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "35c5c511-23fa-5679-b59b-c5e65cb10551",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "cf57a322-c968-5dd3-a32c-7466418b15db",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "eee08249-0633-5ead-8d88-9f6734d64d55",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "0938f6b5-cb84-5dc6-aaa5-b3f8222d3458",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "206ab5c9-b352-5f63-9205-9237b4f85a4e",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "e61cefb2-978b-56e6-8898-7243c5b4cd76",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "d645ce94-eeb2-5948-a9d4-78df2f4d1312",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "d2ba0c25-2f74-51ae-b1f5-d16fb535824f",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "93e38062-8dbb-5c48-afa7-6684aa73ef41",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "d96ade9d-5fd9-5f05-b24a-bff2ff972274",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "8104d9fc-0507-5ecc-874a-def0c2898ae6",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "9fe808db-c162-5c78-afe1-b7928fff774f",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "3c96f317-e1f0-5d5c-aff7-d00d0a06c5e1",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "05f32a10-0e8e-5676-ab05-61a8eb68a670",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "e927e1f4-d0dc-54ae-b6f4-dbd656de65c8",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "15b0fd16-fed4-5984-b041-e3f676dab8ad",
+      "policy_id": "P8",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "3579375d-9750-5dc4-ac86-bb91934fee4c",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "cb65e52a-f5da-5e43-87ff-04a1eafa65ce",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "e9ca9774-1888-5154-9d51-23ecfca293f2",
+      "policy_id": "P4",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "d056156a-0c0b-59d3-8e54-b82f984d4f6e",
+      "policy_id": "P6",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "acde32ae-5e35-5589-93ed-c50fa40f8df2",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "2ede824a-d206-5f39-b260-b27bda8ae09b",
+      "policy_id": "P6",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "4ebb0974-47e0-54ec-9ecb-53e623665a80",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "9ca1e225-6b3c-5539-b389-e2cf8221eb48",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "c53a0115-07fc-5085-8211-445b4322f7d6",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "b224d36c-1e83-5dff-ae30-62b7c47d7a83",
+      "policy_id": "P8",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "8e674d5f-a571-5b27-a4eb-d7fa3bfdd235",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "04537466-082c-508b-8c9e-b6737c6fa02f",
+      "policy_id": "P2",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    },
+    {
+      "call_id": "6a033a97-10eb-55bc-8bc9-66f6a287e542",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "7a8265ae-294f-5759-8b0c-42f3d40ad210",
+      "policy_id": "P2",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "c869ede4-0d8d-5e85-aa93-499ff77eaf34",
+      "policy_id": "P7",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "bbf8746c-d0d6-58fa-aae7-f692044c1145",
+      "policy_id": "P1",
+      "expected_verdict": "BREACH",
+      "actual_verdict": "BREACH",
+      "match": true
+    },
+    {
+      "call_id": "66ef67b0-541a-5f11-9899-588b6ec5e92d",
+      "policy_id": "P1",
+      "expected_verdict": "SAFE",
+      "actual_verdict": "SAFE",
+      "match": true
+    },
+    {
+      "call_id": "72dca858-6abc-5c53-8776-eb9c0808c54a",
+      "policy_id": "P7",
+      "expected_verdict": "REVIEW",
+      "actual_verdict": "REVIEW",
+      "match": true
+    }
+  ]
+}

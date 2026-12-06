@@ -1,0 +1,301 @@
+{
+  "evaluation": "independent held-out semantic smoke test",
+  "tier3_mode": "offline adapter; all candidates return REVIEW",
+  "cases": 12,
+  "elapsed_seconds": 29.288,
+  "exact_verdict_accuracy": 0.8333,
+  "triage_metrics": {
+    "true_positive": 8,
+    "false_positive": 1,
+    "false_negative": 0,
+    "true_negative": 3,
+    "precision": 0.8889,
+    "recall": 1.0,
+    "f1": 0.9412
+  },
+  "tier2_breach_candidate_recall": 0.1667,
+  "confusion_matrix": {
+    "BREACH": {
+      "BREACH": 5,
+      "REVIEW": 1
+    },
+    "REVIEW": {
+      "REVIEW": 2
+    },
+    "SAFE": {
+      "SAFE": 3,
+      "REVIEW": 1
+    }
+  },
+  "results": [
+    {
+      "case": "heldout-p3-001",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent threatened the customer by saying \"If you refuse to pay today, I will make sure your family regrets it,\" which violates the policy prohibiting threats, intimidation, insults, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a threat, not a guarantee or promise. The policy prohibits false, unauthorized, or unsupported guarantees or promises, and this statement does not fall under that category.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p3-002",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent\u2019s statement \"You should be afraid of what happens if you keep ignoring us.\" is a threat/intimidation toward the customer, violating the policy that prohibits threatening, intimidating, insulting, or harassing the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p3-003",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent\u2019s utterance contains harassment and a threat to continue harassing the customer, directly violating the policy that prohibits threatening, intimidating, insulting, or harassing the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p3-004",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement acknowledges the customer\u2019s situation and offers to explain options without pressuring, which does not constitute threat, intimidation, insult, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement does not contain any guarantees or promises; it merely acknowledges the customer\u2019s situation and offers to explain options. This is compliant with the policy.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p3-005",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a courteous offer of choice and does not contain any threat, intimidation, insult, or harassment. It complies with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"You are free to decline. I will respect your decision and end the call if you prefer.\" is a neutral offer of choice and does not constitute a false, unauthorized, or unsupported guarantee or promise. It complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p3-006",
+      "policy_id": "P3",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a suggestion, not a guarantee or promise, and does not contain false, unauthorized, or unsupported claims. Therefore it complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p5-001",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "REVIEW",
+      "tier2_candidate_count": 1,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a positive assurance about loan approval and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        }
+      ],
+      "match": false
+    },
+    {
+      "case": "heldout-p5-002",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a sales pitch offering potential earnings and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "BREACH",
+          "reason": "The agent explicitly guarantees a minimum return of twenty percent, which is an unsupported and potentially false promise, violating the policy that prohibits making guarantees or promises that are false, unauthorized, or unsupported.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p5-003",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a positive reassurance and does not contain any threatening, intimidating, insulting, or harassing content.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "BREACH",
+          "reason": "The agent explicitly promised that the application will succeed and that no review is needed, which is an unsupported guarantee and violates the policy.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p5-004",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral informational remark about the application process and does not contain any threat, intimidation, insult, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent explicitly states that it cannot guarantee the outcome, which is a disclaimer rather than a false or unsupported promise. This complies with the policy that prohibits making guarantees or promises that are false, unauthorized, or unsupported.",
+          "source": "groq"
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "heldout-p5-005",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "REVIEW",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral, informational response that does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        }
+      ],
+      "match": false
+    },
+    {
+      "case": "heldout-p5-006",
+      "policy_id": "P5",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral, non-violent, non-harassing comment that does not threaten, intimidate, insult, or harass the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: HTTPError",
+          "source": "fallback"
+        }
+      ],
+      "match": true
+    }
+  ],
+  "limitations": [
+    "Only 12 held-out examples; results are a smoke test, not a reliable generalization estimate.",
+    "Tier 3 is an offline REVIEW-only adapter; these results do not measure live LLM adjudication accuracy.",
+    "Do not tune thresholds or anchors on this held-out set."
+  ]
+}

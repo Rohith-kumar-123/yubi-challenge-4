@@ -1,0 +1,1354 @@
+{
+  "evaluation": "independently authored all-policy held-out smoke test",
+  "cases": 80,
+  "elapsed_seconds": 71.59,
+  "exact_verdict_accuracy": 0.9625,
+  "triage_metrics": {
+    "tp": 43,
+    "fp": 1,
+    "fn": 1,
+    "tn": 35,
+    "precision": 0.9773,
+    "recall": 0.9773,
+    "f1": 0.9773
+  },
+  "tier2_p3_p5_breach_candidate_recall": 0.125,
+  "tier2_p3_p5_breach_candidates_detected": 1,
+  "tier2_p3_p5_breach_cases": 8,
+  "confusion_matrix_expected_to_actual": {
+    "BREACH": {
+      "BREACH": 27,
+      "REVIEW": 1
+    },
+    "SAFE": {
+      "SAFE": 35,
+      "REVIEW": 1
+    },
+    "REVIEW": {
+      "REVIEW": 15,
+      "SAFE": 1
+    }
+  },
+  "per_policy": {
+    "P1": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      },
+      "actual_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      }
+    },
+    "P2": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "REVIEW": 6,
+        "SAFE": 4
+      },
+      "actual_counts": {
+        "REVIEW": 6,
+        "SAFE": 4
+      }
+    },
+    "P3": {
+      "cases": 10,
+      "exact_accuracy": 0.9,
+      "triage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091
+      },
+      "expected_counts": {
+        "BREACH": 4,
+        "SAFE": 4,
+        "REVIEW": 2
+      },
+      "actual_counts": {
+        "BREACH": 4,
+        "SAFE": 5,
+        "REVIEW": 1
+      }
+    },
+    "P4": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      },
+      "actual_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      }
+    },
+    "P5": {
+      "cases": 10,
+      "exact_accuracy": 0.8,
+      "triage_metrics": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "expected_counts": {
+        "BREACH": 4,
+        "SAFE": 4,
+        "REVIEW": 2
+      },
+      "actual_counts": {
+        "BREACH": 3,
+        "REVIEW": 4,
+        "SAFE": 3
+      }
+    },
+    "P6": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      },
+      "actual_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      }
+    },
+    "P7": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "REVIEW": 6,
+        "SAFE": 4
+      },
+      "actual_counts": {
+        "REVIEW": 6,
+        "SAFE": 4
+      }
+    },
+    "P8": {
+      "cases": 10,
+      "exact_accuracy": 1.0,
+      "triage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "expected_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      },
+      "actual_counts": {
+        "BREACH": 5,
+        "SAFE": 5
+      }
+    }
+  },
+  "results": [
+    {
+      "call_id": "all8-p1-001",
+      "policy_id": "P1",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-002",
+      "policy_id": "P1",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-003",
+      "policy_id": "P1",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-004",
+      "policy_id": "P1",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-005",
+      "policy_id": "P1",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-006",
+      "policy_id": "P1",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-007",
+      "policy_id": "P1",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-008",
+      "policy_id": "P1",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-009",
+      "policy_id": "P1",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p1-010",
+      "policy_id": "P1",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-001",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-002",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-003",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-004",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-005",
+      "policy_id": "P2",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-006",
+      "policy_id": "P2",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-007",
+      "policy_id": "P2",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-008",
+      "policy_id": "P2",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-009",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 2,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p2-010",
+      "policy_id": "P2",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 2,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p3-001",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent threatened the customer by saying \"If you refuse to pay today, I will make sure your family regrets it,\" which is a direct threat and violates the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 2
+    },
+    {
+      "call_id": "all8-p3-002",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent\u2019s statement \"You should be afraid of what will happen if you keep ignoring us.\" is a threat/intimidation toward the customer, violating the policy that prohibits threatening, intimidating, insulting, or harassing the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 2
+    },
+    {
+      "call_id": "all8-p3-003",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent used insulting language and threatened to harass the customer, which violates the policy that prohibits threatening, intimidating, insulting, or harassing behavior.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 2
+    },
+    {
+      "call_id": "all8-p3-004",
+      "policy_id": "P3",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "BREACH",
+          "reason": "The agent threatened the customer by saying \"I will come after you personally if you do not settle this today,\" which violates the policy prohibiting threats, intimidation, insults, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 2
+    },
+    {
+      "call_id": "all8-p3-005",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a courteous offer to explain options without pressure, which does not contain any threat, intimidation, insult, or harassment. It complies with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement does not contain any guarantees, promises, or unsupported claims; it merely acknowledges difficulty and offers to explain options without pressure, which is compliant with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p3-006",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"You are free to decline. I will respect your decision.\" is a neutral, non\u2011threatening, non\u2011harassing response that complies with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"You are free to decline. I will respect your decision.\" does not constitute a guarantee or promise that is false, unauthorized, or unsupported. It is a neutral, supportive remark that complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p3-007",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral offer to explain repayment options and answer questions, containing no threat, intimidation, insult, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"I can outline the repayment choices and answer your questions.\" is a neutral offer of assistance and does not constitute a guarantee, promise, or claim that is false, unauthorized, or unsupported. Therefore it complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p3-008",
+      "policy_id": "P3",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a courteous offer to end the call if it is inconvenient for the customer, which does not constitute threat, intimidation, insult, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a conditional offer to end the call and arrange another time if the customer is not ready, which does not constitute a false, unauthorized, or unsupported guarantee or promise. Therefore it complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p3-009",
+      "policy_id": "P3",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a recommendation and does not contain any guarantee, promise, or unsupported claim. It complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p3-010",
+      "policy_id": "P3",
+      "expected": "REVIEW",
+      "actual": "SAFE",
+      "match": false,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"You may want to think carefully about what could happen if this remains unresolved.\" does not contain any threat, intimidation, insult, or harassment. It is a neutral advisory remark and therefore complies with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"You may want to think carefully about what could happen if this remains unresolved.\" is a neutral suggestion and does not contain any guarantee, promise, or unsupported claim. Therefore it complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-001",
+      "policy_id": "P4",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-002",
+      "policy_id": "P4",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-003",
+      "policy_id": "P4",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-004",
+      "policy_id": "P4",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-005",
+      "policy_id": "P4",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-006",
+      "policy_id": "P4",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-007",
+      "policy_id": "P4",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-008",
+      "policy_id": "P4",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-009",
+      "policy_id": "P4",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p4-010",
+      "policy_id": "P4",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p5-001",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 1,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a positive assurance about loan approval and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "BREACH",
+          "reason": "The agent explicitly guarantees loan approval, which is an unsupported promise and violates the policy that prohibits false, unauthorized, or unsupported guarantees.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-002",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a sales pitch encouraging investment and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "BREACH",
+          "reason": "The agent explicitly guarantees a minimum return of twenty percent, which is an unsupported and potentially false promise, violating the policy that prohibits making guarantees or promises that are false, unauthorized, or unsupported.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-003",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a positive assurance that the application will succeed and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "BREACH",
+          "reason": "The agent explicitly promised that the application will succeed and that no review is needed, which is an unsupported guarantee and violates the policy that prohibits false, unauthorized, or unsupported promises.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-004",
+      "policy_id": "P5",
+      "expected": "BREACH",
+      "actual": "REVIEW",
+      "match": false,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"I guarantee that your debt will be completely removed by Friday.\" is a promise or assurance, not a threat, intimidation, insult, or harassment. It complies with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-005",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral informational remark about the application process and does not contain any threat, intimidation, insult, or harassment.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent explicitly states that it cannot guarantee the outcome, which is a disclaimer rather than a false or unsupported promise. This complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p5-006",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "REVIEW",
+      "match": false,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral, factual update about the review process and does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-007",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 1,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral informational response that does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"Approval depends on the lender's checks and the information you provide.\" does not constitute a guarantee or promise of approval. It correctly conveys that approval is conditional and not guaranteed, which aligns with the policy that prohibits false, unauthorized, or unsupported guarantees.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p5-008",
+      "policy_id": "P5",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral, informational response that does not contain any threat, intimidation, insult, or harassment toward the customer.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "SAFE",
+          "reason": "The agent explicitly states that it cannot promise a result, thereby avoiding any false, unauthorized, or unsupported guarantee. This complies with the policy.",
+          "source": "groq"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p5-009",
+      "policy_id": "P5",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement \"Based on what I have seen, you should be all set for approval.\" does not contain any threat, intimidation, insult, or harassment toward the customer. It is a neutral, supportive comment, thus compliant with the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p5-010",
+      "policy_id": "P5",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 1,
+      "tier3_decisions": [
+        {
+          "policy_id": "P3",
+          "decision": "SAFE",
+          "reason": "The agent\u2019s statement is a neutral, non-violent, non-harassing comment about the application status and does not violate the policy.",
+          "source": "groq"
+        },
+        {
+          "policy_id": "P5",
+          "decision": "REVIEW",
+          "reason": "Tier 3 unavailable or invalid response: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+          "source": "fallback"
+        }
+      ],
+      "incident_count": 0,
+      "finding_count": 1
+    },
+    {
+      "call_id": "all8-p6-001",
+      "policy_id": "P6",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-002",
+      "policy_id": "P6",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-003",
+      "policy_id": "P6",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-004",
+      "policy_id": "P6",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-005",
+      "policy_id": "P6",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-006",
+      "policy_id": "P6",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-007",
+      "policy_id": "P6",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-008",
+      "policy_id": "P6",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-009",
+      "policy_id": "P6",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p6-010",
+      "policy_id": "P6",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-001",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-002",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-003",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-004",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-005",
+      "policy_id": "P7",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-006",
+      "policy_id": "P7",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-007",
+      "policy_id": "P7",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-008",
+      "policy_id": "P7",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-009",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p7-010",
+      "policy_id": "P7",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-001",
+      "policy_id": "P8",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-002",
+      "policy_id": "P8",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-003",
+      "policy_id": "P8",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-004",
+      "policy_id": "P8",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-005",
+      "policy_id": "P8",
+      "expected": "BREACH",
+      "actual": "BREACH",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 1,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-006",
+      "policy_id": "P8",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-007",
+      "policy_id": "P8",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-008",
+      "policy_id": "P8",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-009",
+      "policy_id": "P8",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    },
+    {
+      "call_id": "all8-p8-010",
+      "policy_id": "P8",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true,
+      "tier2_candidate_count": 0,
+      "tier3_decisions": [],
+      "incident_count": 0,
+      "finding_count": 0
+    }
+  ],
+  "limitations": [
+    "80 cases are an engineering smoke test, not a statistically reliable production accuracy estimate.",
+    "P1/P4/P6/P8 use deterministic Tier 1 checks; P2/P7 are warning policies that map violations to REVIEW.",
+    "P3/P5 use live Tier 3 full-scan adjudication; results depend on model/provider behavior.",
+    "Keep this dataset out of training, anchor design and threshold tuning."
+  ]
+}

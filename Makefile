@@ -1,10 +1,13 @@
-.PHONY: run test bench
-
-run:
-	@echo "TODO: implement end-to-end run"
+﻿.PHONY: test run bench benchmark-concurrency
 
 test:
-	@echo "TODO: implement tests"
+	python -m pytest -q
+
+run:
+	python -m pytest -q
 
 bench:
-	@echo "TODO: implement benchmark"
+	python -m scripts.benchmark_pipeline
+
+benchmark-concurrency:
+	python -m scripts.benchmark_concurrency

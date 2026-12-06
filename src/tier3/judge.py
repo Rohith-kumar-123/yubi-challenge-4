@@ -2,6 +2,8 @@
 import hashlib
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 
 
@@ -22,10 +24,17 @@ class Tier3Judge:
         ),
     }
 
-    def __init__(self, adapter=None, max_cache_size=10000, timeout=15):
+    def __init__(
+        self,
+        adapter=None,
+        max_cache_size=10000,
+        timeout=15,
+        max_retries=2,
+    ):
         self.adapter = adapter
         self.max_cache_size = max_cache_size
         self.timeout = timeout
+        self.max_retries = max_retries
         self.cache = {}
 
     def _cache_key(self, payload):
@@ -63,10 +72,7 @@ class Tier3Judge:
             "max_tokens": 180,
             "response_format": {"type": "json_object"},
             "messages": [
-                {
-                    "role": "system",
-                    "content": system_prompt,
-                },
+                {"role": "system", "content": system_prompt},
                 {
                     "role": "user",
                     "content": json.dumps(
@@ -88,16 +94,49 @@ class Tier3Judge:
             method="POST",
         )
 
-        with urllib.request.urlopen(
-            request,
-            timeout=self.timeout,
-        ) as response:
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+        for attempt in range(self.max_retries + 1):
+            try:
+                with urllib.request.urlopen(
+                    request,
+                    timeout=self.timeout,
+                ) as response:
+                    result = json.loads(
+                        response.read().decode("utf-8")
+                    )
 
-        content = result["choices"][0]["message"]["content"]
-        return json.loads(content)
+                content = result["choices"][0]["message"]["content"]
+                return json.loads(content)
+
+            except urllib.error.HTTPError as exc:
+                # Retry only rate limits and temporary server errors.
+                if exc.code == 429 or 500 <= exc.code <= 599:
+                    if attempt < self.max_retries:
+                        retry_after = exc.headers.get("Retry-After")
+                        try:
+                            delay = float(retry_after)
+                        except (TypeError, ValueError):
+                            delay = 0.8 * (2 ** attempt)
+
+                        time.sleep(min(max(delay, 0.2), 5.0))
+                        continue
+
+                detail = exc.read().decode(
+                    "utf-8", errors="replace"
+                )[:300]
+
+                raise RuntimeError(
+                    f"Groq HTTP {exc.code}: {detail}"
+                ) from exc
+
+            except (urllib.error.URLError, TimeoutError) as exc:
+                if attempt < self.max_retries:
+                    time.sleep(0.8 * (2 ** attempt))
+                    continue
+                raise RuntimeError(
+                    f"Groq connection failure: {type(exc).__name__}"
+                ) from exc
+
+        raise RuntimeError("Groq request retries exhausted")
 
     def judge(self, policy_id, evidence, context=None):
         if policy_id not in self.ALLOWED_POLICIES:
@@ -160,7 +199,7 @@ class Tier3Judge:
                 "decision": "REVIEW",
                 "reason": (
                     "Tier 3 unavailable or invalid response: "
-                    f"{type(exc).__name__}"
+                    f"{str(exc)[:400]}"
                 ),
                 "source": "fallback",
             }
